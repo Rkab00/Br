@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOOD REQUIEM : compact dossier</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:#07080b;
+    color:#ece7df;
+    font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+    line-height:1.6;
+    word-break:keep-all;
+  }
+  .page{
+    width:100%;
+    max-width:760px;
+    margin:0 auto;
+    background:linear-gradient(180deg,#0b0d11 0%,#090a0e 100%);
+    border-left:1px solid #2b2f38;
+    border-right:1px solid #2b2f38;
+  }
+  .hero{
+    padding:26px 16px 24px;
+    border-top:4px solid #8f1526;
+    border-bottom:1px solid #3a2025;
+    background:
+      radial-gradient(circle at top right, rgba(143,21,38,.25), transparent 28%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0, rgba(255,255,255,.03) 1px, transparent 1px, transparent 14px),
+      #090b10;
+  }
+  .eyebrow{
+    display:inline-block;
+    padding:5px 8px;
+    border:1px solid #5c2932;
+    background:#12151b;
+    color:#d6a7af;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.2px;
+  }
+  .title{
+    margin-top:18px;
+    font-size:clamp(38px,11vw,72px);
+    font-weight:900;
+    line-height:.9;
+    letter-spacing:-1.5px;
+  }
+  .title span{color:#b91d33}
+  .subtitle{
+    margin-top:12px;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:2px;
+    color:#f2eee7;
+  }
+  .lead{
+    margin-top:16px;
+    padding-top:14px;
+    border-top:1px solid #30242a;
+    color:#c9c4bc;
+    font-size:14px;
+  }
+  .section{
+    padding:18px 16px;
+    border-bottom:1px solid #272b33;
+  }
+  .section-light{
+    background:#ece6da;
+    color:#16181d;
+    border-bottom:2px solid #8f1526;
+  }
+  .section-title{
+    display:flex;
+    align-items:flex-end;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .section-kicker{
+    color:#d6a7af;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.3px;
+  }
+  .section-light .section-kicker{color:#8f1526}
+  .section-num{
+    font-family:'Courier New',monospace;
+    font-size:26px;
+    font-weight:900;
+    color:#8f1526;
+    line-height:1;
+  }
+  .section-name{
+    font-size:24px;
+    font-weight:900;
+    line-height:1.1;
+  }
+  .summary-grid,
+  .world-grid,
+  .faction-grid{
+    display:grid;
+    gap:10px;
+  }
+  .summary-grid{grid-template-columns:1fr}
+  .world-grid,.faction-grid{grid-template-columns:1fr}
+  .info-box,
+  .world-box,
+  .faction-box,
+  .char-card,
+  .mini-box{
+    background:#12151b;
+    border:1px solid #2d3440;
+  }
+  .section-light .info-box{
+    background:#f8f4ec;
+    border:1px solid #c8b8aa;
+  }
+  .info-box,.world-box,.faction-box,.mini-box{padding:12px}
+  .label{
+    display:block;
+    margin-bottom:4px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#d6a7af;
+  }
+  .section-light .label{color:#8f1526}
+  .value{
+    font-size:14px;
+    color:inherit;
+  }
+  .value strong{
+    color:#fff;
+    font-weight:900;
+  }
+  .section-light .value strong{color:#16181d}
+  .world-box h4,
+  .faction-box h4,
+  .group-title{
+    margin:0;
+    font-size:18px;
+    font-weight:900;
+  }
+  .world-box p,
+  .faction-box p,
+  .group-copy{
+    margin:6px 0 0;
+    font-size:14px;
+    color:#d0cbc4;
+  }
+  .world-box{
+    border-top:3px solid #8f1526;
+    background:#11141a;
+  }
+  .faction-box{
+    border-top:3px solid #8f1526;
+    background:#11141a;
+  }
+  .faction-box small,
+  .world-box small{
+    display:block;
+    margin-top:8px;
+    font-size:12px;
+    color:#a8a19a;
+  }
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:10px;
+  }
+  .chip{
+    padding:4px 8px;
+    font-size:11px;
+    font-weight:700;
+    color:#d7d1ca;
+    border:1px solid #424853;
+    background:#0b0d11;
+  }
+  .group-block + .group-block{margin-top:18px}
+  .group-head{
+    margin-bottom:10px;
+    padding-bottom:8px;
+    border-bottom:1px solid #2b3139;
+  }
+  .char-list{display:flex;flex-direction:column;gap:10px}
+  .char-card{
+    display:grid;
+    grid-template-columns:92px 1fr;
+    gap:12px;
+    padding:10px;
+    background:#11141a;
+    border:1px solid #303742;
+  }
+  .portrait,
+  .portrait img{
+    width:100%;
+    aspect-ratio:2 / 3;
+    display:block;
+    border:1px solid #3a414d;
+    background:linear-gradient(180deg,#1b1f27 0%,#12151b 100%);
+    object-fit:cover;
+  }
+  .portrait{
+    position:relative;
+    overflow:hidden;
+  }
+  .portrait span{
+    position:absolute;
+    inset:auto 0 8px 0;
+    text-align:center;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#858f9d;
+  }
+  .char-meta{
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#d6a7af;
+  }
+  .char-name{
+    margin-top:3px;
+    font-size:19px;
+    font-weight:900;
+    line-height:1.1;
+  }
+  .char-tags{
+    margin-top:4px;
+    font-size:12px;
+    color:#a9b2bf;
+  }
+  .char-desc{
+    margin-top:8px;
+    font-size:13px;
+    color:#d9d4cd;
+    line-height:1.55;
+  }
+  .section-light .char-card{
+    background:#faf7f1;
+    border:1px solid #cbbfb3;
+  }
+  .section-light .char-meta{color:#8f1526}
+  .section-light .char-tags{color:#55514b}
+  .section-light .char-desc{color:#1e2025}
+  @media (min-width:640px){
+    .summary-grid{grid-template-columns:repeat(3,1fr)}
+    .world-grid,.faction-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  .compact-panel{border:1px solid #303742;background:#11141a}
+  .record{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:9px 11px;font-size:13px;line-height:1.55}
+  .record+.record{border-top:1px solid #303742}
+  .record>b{color:#f1eae2;font-size:13px}
+  .record>span{color:#d0cbc4}
+  .record strong{color:inherit}
+  .record em{display:block;color:#d6a7af;font-style:normal;font-size:11px;font-weight:700}
+  .section-light .compact-panel{background:#f8f4ec;border-color:#c8b8aa}
+  .section-light .record+.record{border-color:#d7cbbf}
+  .section-light .record>b{color:#8f1526}
+  .section-light .record>span{color:#29282a}
+  .subhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid #55424a;font-size:18px;line-height:1.2}
+  .subhead span{font:700 10px 'Courier New',monospace;letter-spacing:1px;color:#d6a7af}
+  .section-light .subhead span{color:#8f1526}
+  .region-note{margin:0 0 9px;font-size:13px;color:#d0cbc4}
+</style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="eyebrow">CLASSIFIED // SUPERNATURAL DOSSIER</div>
+      <div class="title">BLOOD<br><span>REQUIEM</span></div>
+      <div class="subtitle">황혼과 여명 사이</div>
+      <div class="lead">
+        가까운 미래. 사람들은 범죄와 재난으로만 기록된 사건들 뒤에 숨어 있는 진실을 모른다.
+        도시 아래에서는 혈족과 헌터의 비공개 전쟁이 계속되고 있다.
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="section-title">
+        <div class="section-num">01</div>
+        <div><div class="section-kicker">WORLD BRIEFING</div><div class="section-name">세계관 개요</div></div>
+      </div>
+      <div class="compact-panel">
+        <div class="record"><b>배경</b><span>근미래 가상세계. 초상 사건은 범죄·재난·사고로 은폐되며 일부 정부와 정보기관만 실상을 안다.</span></div>
+        <div class="record"><b>혈족</b><span>적안과 송곳니를 지닌 불로의 존재. 인간의 피로 생존하며 고유 능력인 혈식을 사용한다. 햇빛과 은에 취약하다.</span></div>
+        <div class="record"><b>변이개체</b><span>비정상 혈화로 탄생한 비가역 변이 혈족. 혈식은 사용하지 못하며 어두운 곳에서만 활동한다. 변이가 심할수록 인간형을 잃고 지능이 높아진다. 양 진영의 즉시 처분 대상.</span></div>
+      </div>
+      <h3 class="subhead">주요 사건 <span>INCIDENT LOG</span></h3>
+      <div class="compact-panel">
+        <div class="record"><b>192n년</b><span><strong>은의 협약</strong> · 혈족과 헌터의 비공식 휴전 협약.</span></div>
+        <div class="record"><b>201n년</b><span><strong>적월사태</strong> · 대규모 변이개체 발생과 민간인 집단 학살로 협약이 사실상 붕괴. 헌터 측 혈족 말살주의 확립, 에오스 창설 및 헤스퍼 재편.</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <div class="section-num">02</div>
+        <div><div class="section-kicker">REGIONAL INDEX</div><div class="section-name">국가</div></div>
+      </div>
+      <div class="region-note">공용어는 한글. 지역별 언어와 문화는 각 모티브를 따른다.</div>
+      <div class="compact-panel">
+        <div class="record"><b>에르덴</b><span><em>서부: 북미 / 동부: 한국</em>첨단 기술과 거대 기업이 발달했으나 빈부 격차가 심하다.</span></div>
+        <div class="record"><b>벨로아</b><span><em>서·남유럽</em>오래된 혈족과 고대 기록이 다수 남아 있다.</span></div>
+        <div class="record"><b>노르드</b><span><em>북·중부유럽</em>의료·군수·은 가공 산업이 발달했다.</span></div>
+        <div class="record"><b>카르스트</b><span><em>동유럽·발칸</em>적월사태 최대 피해지. 폐쇄구역이 많다.</span></div>
+        <div class="record"><b>나자르</b><span><em>중동·지중해</em>암시장과 독립 세력이 특징이다.</span></div>
+        <div class="record"><b>아키츠</b><span><em>일본·동아시아</em>오래된 가문과 촘촘한 정보망이 존재한다.</span></div>
+      </div>
+      <h3 class="subhead">베일시티 <span>VEIL CITY</span></h3>
+      <p class="region-note">에르덴 동부의 수도이자 두 진영의 핵심 경합지. 초고층 빌딩과 첨단 인프라, 슬럼가, 거대한 지하망과 폐시설이 공존한다.</p>
+      <div class="compact-panel">
+        <div class="record"><b>황혼정</b><span>의료재단으로 위장한 헤스퍼 지하 본부이자 혈족의 거처.</span></div>
+        <div class="record"><b>중앙본부</b><span>중앙재난대책본부로 위장한 에오스 지하 본부.</span></div>
+        <div class="record"><b>야시장</b><span>초상 물품과 정보가 오가는 비밀 거래망.</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-kicker">FACTIONS</div>
+          <div class="section-name">진영</div>
+        </div>
+      </div>
+      <div class="faction-grid">
+        <div class="faction-box">
+          <h4>헤스퍼</h4>
+          <p>최대 혈족 연합이자 지하 자치 조직. 의료재단과 혈액은행을 운영하며 자치와 내부 통솔로 혈족의 존속을 지킨다.</p>
+          <small>키워드: 혈족 전원 · 황혼정 · 의료 · 연구 · 혈액 공급</small>
+        </div>
+        <div class="faction-box">
+          <h4>에오스</h4>
+          <p>국제 초상재해 대응 기구. 각국 정부·정보기관이 공조하며 강화 인간인 헌터(C·B·A·S급)를 양성하고 인류의 생존을 위해 혈족 말살을 추구한다.</p>
+          <small>키워드: 극비 조직 · 중앙재난대책본부 위장 · 헌터 · 은 무기</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-kicker">CHARACTER INDEX</div>
+          <div class="section-name">캐릭터</div>
+        </div>
+      </div>
+
+      <div class="group-block">
+        <div class="group-head">
+          <div class="group-title">헤스퍼</div>
+          <div class="group-copy">혈족 측 주요 인물 5인.</div>
+        </div>
+        <div class="char-list">
+          <div class="char-card">
+            <div class="portrait"><img src="https://rkab.uk/Br/%E1%84%85%E1%85%AE%E1%84%89%E1%85%B5%E1%84%8B%E1%85%A1%E1%86%AB.webp" alt="루시안 바르가"></div>
+            <div>
+              <div class="char-meta">H 01 // LEADER</div>
+              <div class="char-name">루시안 바르가</div>
+              <div class="char-tags">벨로아 · 헤스퍼 수장 · 침착 · 권위 · 혈식 「임페라티브」</div>
+              <div class="char-desc">혈족 생존과 균형을 최우선으로 두는 현실주의자. 장기 계산에 능하며 무익한 살육을 혐오한다.</div>
+            </div>
+          </div>
+
+          <div class="char-card">
+            <div class="portrait"><img src="https://rkab.uk/Br/%E1%84%89%E1%85%A1%E1%84%86%E1%85%B5%E1%84%85%E1%85%B3.webp" alt="사미르 아사드"></div>
+            <div>
+              <div class="char-meta">H 02 // EXECUTIONER</div>
+              <div class="char-name">사미르 아사드</div>
+              <div class="char-tags">나자르 · 집행관 · 야성 · 호전적 · 혈식 「모멘텀」</div>
+              <div class="char-desc">거대한 체격의 전투광. 충동적이지만 루시안에게는 거친 방식으로 충성을 바친다.</div>
+            </div>
+          </div>
+
+          <div class="char-card">
+            <div class="portrait"><img src="https://rkab.uk/Br/%E1%84%85%E1%85%A6%E1%86%AB.webp" alt="카구라자카 렌"></div>
+            <div>
+              <div class="char-meta">H 03 // NEGOTIATOR</div>
+              <div class="char-name">카구라자카 렌</div>
+              <div class="char-tags">아키츠 · 정보·협상 · 능청 · 교활 · 혈식 「미스디렉션」</div>
+              <div class="char-desc">웃는 얼굴로 판을 흔드는 정보꾼. 정보 비대칭과 반응 유도를 즐긴다.</div>
+            </div>
+          </div>
+
+          <div class="char-card">
+            <div class="portrait"><img src="https://rkab.uk/Br/%E1%84%8B%E1%85%A1%E1%84%83%E1%85%B3%E1%84%85%E1%85%B5%E1%84%8B%E1%85%A2%E1%86%BC.webp" alt="아드리앵 모로"></div>
+            <div>
+              <div class="char-meta">H 04 // RESEARCH</div>
+              <div class="char-name">아드리앵 모로</div>
+              <div class="char-tags">벨로아 · 생체 연구 · 우아함 · 비윤리 · 혈식 「에코르셰」</div>
+              <div class="char-desc">의료와 연구를 총괄하는 괴짜. 겉은 단정하지만 윤리의식은 희박하다.</div>
+            </div>
+          </div>
+
+          <div class="char-card">
+            <div class="portrait"><img src="https://rkab.uk/Br/%E1%84%91%E1%85%B5%E1%84%8B%E1%85%A9%E1%84%85%E1%85%A6.webp" alt="피오레"></div>
+            <div>
+              <div class="char-meta">H 05 // GUEST MEMBER</div>
+              <div class="char-name">피오레</div>
+              <div class="char-tags">출신 불명 · 진조 · 변덕 · 잔혹 · 혈식 「모르포시스」</div>
+              <div class="char-desc">헤스퍼의 객원 진조. 어린 외형과 달리 제멋대로이며 잔혹한 면모를 숨기지 않는다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-block">
+        <div class="group-head">
+          <div class="group-title">에오스</div>
+          <div class="group-copy">헌터 측 주요 인물 5인.</div>
+        </div>
+        <div class="char-list">
+          <div class="char-card">
+            <div class="portrait"><img src="https://rkab.uk/Br/%E1%84%85%E1%85%A9%E1%84%8B%E1%85%A5%E1%86%AB.webp" alt="워든"></div>
+            <div>
+              <div class="char-meta">E 01 // WARDEN</div>
+              <div class="char-name">워든</div>
+              <div class="char-tags">에르덴 서부 · 국장 · 엄격 · 과묵 · 전 S급</div>
+              <div class="char-desc">적월사태를 겪은 현장 지휘관 출신. 규율을 중시하지만 부하의 생환을 가장 먼저 본다.</div>
+            </div>
+          </div>
+
+          <div class="char-card">
+            <div class="portrait"><img src="https://rkab.uk/Br/%E1%84%86%E1%85%A1%E1%84%90%E1%85%B5%E1%84%8B%E1%85%A1%E1%84%89%E1%85%B3.webp" alt="바스티온"></div>
+            <div>
+              <div class="char-meta">E 02 // BASTION</div>
+              <div class="char-name">바스티온</div>
+              <div class="char-tags">카르스트 · S급 · 호쾌함 · 의리 · 방어·구조 특화</div>
+              <div class="char-desc">초중량 은 합금 방패를 드는 거구의 헌터. 정직하고 든든한 전우형 인물.</div>
+            </div>
+          </div>
+
+          <div class="char-card">
+            <div class="portrait"><img src="https://rkab.uk/Br/%E1%84%83%E1%85%A9%E1%84%92%E1%85%A7%E1%86%AB.webp" alt="스네어"></div>
+            <div>
+              <div class="char-meta">E 03 // SNARE</div>
+              <div class="char-name">스네어</div>
+              <div class="char-tags">에르덴 동부 · A급 · 예민함 · 퉁명스러움 · 추적·생포 특화</div>
+              <div class="char-desc">가족을 잃고 헌터가 된 추적자. 거칠게 구는 편이지만 행동은 생각보다 다정하다.</div>
+            </div>
+          </div>
+
+          <div class="char-card">
+            <div class="portrait"><img src="https://rkab.uk/Br/%E1%84%82%E1%85%B5%E1%84%8F%E1%85%A9.webp" alt="패치"></div>
+            <div>
+              <div class="char-meta">E 04 // PATCH</div>
+              <div class="char-name">패치</div>
+              <div class="char-tags">노르드 · B급 의무관 · 밝음 · 붙임성 · 응급·해독 특화</div>
+              <div class="char-desc">해맑은 막내 의무관. 평소엔 가볍지만 응급 상황에서는 누구보다 빠르게 움직인다.</div>
+            </div>
+          </div>
+
+          <div class="char-card">
+            <div class="portrait"><img src="https://rkab.uk/Br/%E1%84%8C%E1%85%A2%E1%86%A8%E1%84%89%E1%85%B3%E1%86%AB.webp" alt="리코일"></div>
+            <div>
+              <div class="char-meta">E 05 // RECOIL</div>
+              <div class="char-name">리코일</div>
+              <div class="char-tags">노르드 출생 · 전 S급 · 냉소 · 자기파괴적 · 특수화력</div>
+              <div class="char-desc">PTSD와 불면에 시달리는 중화기 전문가. 살아남았다는 사실 자체를 버겁게 견디고 있다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
